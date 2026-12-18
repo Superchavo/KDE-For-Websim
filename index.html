@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eff5ff">
+    <meta name="description" content="Meet KDE: a welcoming community making free software for everyone.">
+    <title>KDE — Software made for people</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17243b;
+        --muted: #596981;
+        --blue: #2878e8;
+        --blue-dark: #1558bd;
+        --line: #dce6f3;
+        --paper: #fff;
+        --wash: #eff5ff;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; color: var(--ink); background: var(--paper); }
+      a { color: inherit; }
+      .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+      header {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 82px;
+      }
+      .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 12px;
+        color: white;
+        background: linear-gradient(145deg, #39a7f5, #2357d8);
+        box-shadow: 0 7px 18px #2878e833;
+        font-size: 21px;
+        line-height: 1;
+      }
+      nav { display: flex; align-items: center; gap: 30px; }
+      nav a { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
+      nav a:hover { color: var(--blue-dark); }
+      nav .nav-cta { padding: 11px 17px; color: white; background: var(--blue); border-radius: 9px; }
+      nav .nav-cta:hover { color: white; background: var(--blue-dark); }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 92px 0 100px;
+        background:
+          radial-gradient(ellipse at 79% 28%, #d7e9ff 0, #e8f2ff 20%, transparent 48%),
+          linear-gradient(180deg, #f8fbff 0%, var(--wash) 100%);
+      }
+      .hero::after {
+        position: absolute;
+        top: 45px;
+        right: max(5%, calc((100vw - 1120px) / 2));
+        width: 300px;
+        height: 300px;
+        border: 1px solid #ffffffb8;
+        border-radius: 50%;
+        content: "";
+        box-shadow: 0 0 0 35px #ffffff38, 0 0 0 72px #ffffff28;
+        pointer-events: none;
+      }
+      .hero-content { position: relative; z-index: 1; max-width: 720px; }
+      .eyebrow { color: var(--blue-dark); font-size: 13px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { max-width: 680px; margin: 18px 0; font-size: clamp(44px, 7vw, 76px); line-height: 1.02; letter-spacing: -.065em; }
+      .hero p { max-width: 590px; margin: 0; color: var(--muted); font-size: 19px; line-height: 1.7; }
+      .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 31px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 9px; background: var(--blue); color: white; font-weight: 700; text-decoration: none; }
+      .button:hover { background: var(--blue-dark); }
+      .button.secondary { border-color: var(--line); background: #ffffffb8; color: var(--ink); }
+      .button.secondary:hover { border-color: #b6c8e0; background: white; }
+
+      .intro { padding: 76px 0 27px; text-align: center; }
+      .intro h2, .section-heading h2 { margin: 0; font-size: clamp(30px, 4vw, 42px); letter-spacing: -.045em; }
+      .intro p { max-width: 670px; margin: 15px auto 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 28px 0 86px; }
+      .card { padding: 27px; border: 1px solid var(--line); border-radius: 15px; background: white; box-shadow: 0 10px 30px #213c5c08; }
+      .card-icon { display: grid; width: 43px; height: 43px; place-items: center; margin-bottom: 20px; border-radius: 12px; background: #eaf3ff; color: var(--blue-dark); font-size: 21px; }
+      .card h3 { margin: 0 0 9px; font-size: 19px; letter-spacing: -.025em; }
+      .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+      .community { padding: 52px 0; background: #172a49; color: white; }
+      .community-inner { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+      .community h2 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 38px); letter-spacing: -.04em; }
+      .community p { max-width: 610px; margin: 0; color: #c5d3e8; line-height: 1.65; }
+      .community .button { flex: 0 0 auto; background: white; color: #172a49; }
+      .community .button:hover { background: #e5efff; }
+
+      footer { padding: 25px 0; color: var(--muted); font-size: 13px; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+      footer a { text-decoration: none; }
+      footer a:hover { color: var(--blue-dark); }
+      :focus-visible { outline: 3px solid #f3b935; outline-offset: 3px; }
+
+      @media (max-width: 700px) {
+        .wrap { width: min(100% - 36px, 560px); }
+        header { min-height: 72px; }
+        nav { gap: 15px; }
+        nav a:not(.nav-cta) { display: none; }
+        .hero { padding: 72px 0 78px; }
+        .hero::after { top: 25px; right: -120px; width: 240px; height: 240px; opacity: .7; }
+        .hero p { font-size: 17px; }
+        .cards { grid-template-columns: 1fr; padding-bottom: 65px; }
+        .card { padding: 23px; }
+        .community-inner { align-items: flex-start; flex-direction: column; }
+        .footer-inner { flex-direction: column; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="#" aria-label="KDE home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>KDE community</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#software">Software</a>
+        <a href="#community">Community</a>
+        <a class="nav-cta" href="https://kde.org/get-involved/">Get involved</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-content">
+          <div class="eyebrow">Free software. Made together.</div>
+          <h1>Software made for people.</h1>
+          <p>KDE is a worldwide community creating beautiful, powerful, and open software that puts you in control.</p>
+          <div class="actions">
+            <a class="button" href="https://kde.org/distributions/">Explore KDE software</a>
+            <a class="button secondary" href="#about">Discover the community</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="about">
+        <div class="intro">
+          <h2>Technology with a human touch</h2>
+          <p>We believe great software should be open to everyone: easy to use, welcoming to explore, and built in the open by people around the world.</p>
+        </div>
+        <div class="cards" id="software">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3>A desktop that feels like yours</h3>
+            <p>Make your workspace your own with Plasma, a flexible desktop designed to adapt to you.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">◇</div>
+            <h3>Apps for everyday life</h3>
+            <p>From browsing the web to creating music, KDE apps help you get things done across devices.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">♡</div>
+            <h3>Open by nature</h3>
+            <p>Use, share, and improve free software with a community that welcomes new ideas and people.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="community" id="community">
+        <div class="wrap community-inner">
+          <div>
+            <h2>Good things happen together.</h2>
+            <p>Whether you code, design, translate, write, or simply want to help, there is a place for you in the KDE community.</p>
+          </div>
+          <a class="button" href="https://kde.org/community/">Meet the community <span aria-hidden="true">&nbsp;→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>Made with care by the KDE community.</span>
+        <a href="https://kde.org/">Visit kde.org</a>
+      </div>
+    </footer>
+  </body>
+</html>
